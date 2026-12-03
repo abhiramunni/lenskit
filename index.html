@@ -425,3 +425,66 @@ footer p{margin:0 0 14px}
     <div class="card reveal ringBox">
       <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
         <circle cx="85" cy="85" r="72" fill="none" stroke="#EFE3CC" stroke-width="14"/>
+        <circle id="streakRingArc" cx="85" cy="85" r="72" fill="none" stroke="#D9A441" stroke-width="14"
+          stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+      </svg>
+      <div class="pct" id="streakPct">0 / 7</div>
+      <h3 id="streakVerdict">Streak not started</h3>
+      <p id="streakNote">One prompt a day. Start with Day 1 — one shadow, anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 guides -->
+<section id="guides">
+  <div class="secHead"><span class="secNo">08 · LEARN IN PLAIN WORDS</span><h2>Six things worth knowing</h2></div>
+  <p class="secSub">Two-minute reads, no jargon. The exposure triangle first — everything else in photography hangs off it.</p>
+  <div class="guideGrid" id="guideGrid"></div>
+</section>
+
+<!-- flatlay band -->
+<div class="band reveal">
+  <img src="lenskit-flatlay.webp" alt="Camera, notebook and lens laid out on warm linen — a photographer planning the next shoot" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271200%27 height=%27800%27%3E%3Crect width=%271200%27 height=%27800%27 fill=%23B07D4A/%3E%3Ccircle cx=%27600%27 cy=%27400%27 r=%27150%27 fill=%27none%27 stroke=%23FAF3E7 stroke-width=%2712%27/%3E%3Ccircle cx=%27600%27 cy=%27400%27 r=%2760%27 fill=%23FAF3E7/%3E%3C/svg%3E';">
+  <div class="cap">
+    <h3>Plan the light, then go and use it</h3>
+    <p>The best camera is the one you have with you. The best light is the one you planned for.</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="card reveal">
+      <h3>Your data stays on your device</h3>
+      <p>Your city, shot list, photo log and challenge live only in this browser. Nothing is uploaded anywhere. Sun times are calculated on your device with the standard NOAA solar formula, using your city's latitude and longitude — they are estimates good to a few minutes, not a substitute for looking at the sky.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="copySummary" type="button">Copy my shoot summary</button>
+        <button class="btn btn-ghost" id="wipeAll" type="button">Erase everything &amp; start over</button>
+      </div>
+      <p class="muted" id="copyMsg" style="margin-top:12px"></p>
+    </div>
+    <p class="muted" style="margin-top:18px">LensKit — a golden-hour planner for Indian photographers. Sun times computed on-device (NOAA solar formula). Golden hour = the hour after sunrise and the hour before sunset; blue hour = the half hour before sunrise and after sunset.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var KEY = "lenskit-v1";
+function safeScroll(el){ try{ if(el && typeof el.scrollIntoView === "function"){ el.scrollIntoView({behavior:"smooth", block:"start"}); } }catch(e){} }
+
+/* ---------------- data ---------------- */
+var CITIES = [
+  {name:"Bengaluru", lat:12.97, lon:77.59},
+  {name:"Kozhikode", lat:11.26, lon:75.78},
+  {name:"Kochi", lat:9.93, lon:76.27},
+  {name:"Mumbai", lat:19.08, lon:72.88},
+  {name:"Delhi", lat:28.61, lon:77.21},
+  {name:"Chennai", lat:13.08, lon:80.27},
+  {name:"Jaipur", lat:26.91, lon:75.79},
+  {name:"Kolkata", lat:22.57, lon:88.36}
+];
+var SETTINGS = [
+  {id:"portrait", name:"Golden-hour portrait", tag:"One person, warm low sun", ap:"f/2.8", sh:"1/250s", iso:"ISO 200",
