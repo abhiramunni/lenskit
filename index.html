@@ -201,3 +201,59 @@ background:var(--gold);color:#2B2118;font-size:11px;font-weight:700;padding:3px 
 .ringBox p{margin:0;color:var(--ink2);font-size:14.5px;max-width:280px}
 /* ---------- photo log ---------- */
 .logForm{display:flex;gap:10px;flex-wrap:wrap;padding:18px 20px 6px}
+.logForm input,.logForm select,.logForm textarea{border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+.logForm input[type=text]{flex:2;min-width:180px}
+.logForm select{flex:1;min-width:140px}
+.logForm textarea{flex:1 1 100%;min-height:56px;resize:vertical}
+.starRow{display:flex;gap:4px;align-items:center;padding:4px 2px}
+.starRow button{background:none;border:0;padding:2px}
+.starRow button svg{width:30px;height:30px;display:block}
+.starRow .lbl{font-size:13.5px;color:var(--ink2);margin-left:8px}
+#phList{list-style:none;margin:0;padding:6px 20px 18px}
+#phList li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+#phList li:first-child{border-top:0}
+#phList .meta{flex:1}
+#phList .meta b{display:block;font-size:15.5px}
+#phList .meta span{font-size:13.5px;color:var(--ink2);display:block}
+#phList .meta .stars{font-size:13px;letter-spacing:2px;color:var(--gold)}
+#phList .del{background:none;border:0;color:#B3402A;font-size:14px}
+#phList .sampleTag{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  background:#FDF1D7;color:#8A5A14;border-radius:99px;padding:3px 9px;margin-left:8px}
+.logMeta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:0 20px 18px}
+.logMeta b{font-size:19px;font-family:"Fraunces",Georgia,serif}
+.logMeta span{font-size:13.5px;color:var(--ink2)}
+/* ---------- challenge ---------- */
+.chGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.chDay{padding:18px 20px;text-align:left}
+.chDay .dow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.chDay h3{margin:6px 0 4px;font-size:19px}
+.chDay p{margin:0;color:var(--ink2);font-size:14px}
+.chDay .tick{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--terra)}
+.chDay .box{width:22px;height:22px;border:2px solid var(--bronze);border-radius:6px;display:inline-flex;
+  align-items:center;justify-content:center;background:#fff}
+.chDay.done{background:#FDF6E3;border-color:var(--gold)}
+.chDay.done .box{background:var(--ok);border-color:var(--ok)}
+.chDay.done .box svg{opacity:1}
+.chDay .box svg{opacity:0}
+.chGridWrap{display:grid;grid-template-columns:1fr 240px;gap:16px;align-items:start}
+@media(max-width:760px){.chGridWrap{grid-template-columns:1fr}}
+/* ---------- guides ---------- */
+.guideGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.guide{padding:20px}
+.guide h3{margin:0 0 6px;font-size:19px}
+.guide p{margin:0;color:var(--ink2);font-size:14.5px}
+.guide details{margin-top:10px}
+.guide summary{cursor:pointer;color:var(--terra);font-weight:700;font-size:14px}
+.guide .more{margin-top:8px;font-size:14.5px;color:var(--ink)}
+/* ---------- flatlay band + footer ---------- */
+.band{margin:44px 0 0;position:relative;overflow:hidden;border-radius:22px}
+.band img{width:100%;height:300px;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.band .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 26px 22px;color:#FBF3E2;
+  background:linear-gradient(180deg,transparent,rgba(43,33,24,.85))}
+.band .cap h3{margin:0 0 4px;font-size:24px}
+.band .cap p{margin:0;font-size:15px;color:#EFE4CF}
+footer{padding:44px 0 60px;color:var(--ink2);font-size:14px}
+footer .card{padding:22px 24px}
+footer h3{color:var(--ink);margin:0 0 6px;font-size:20px}
+footer p{margin:0 0 14px}
