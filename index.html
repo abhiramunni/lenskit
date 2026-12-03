@@ -103,3 +103,52 @@ padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .45s eas
 <style>
 /* ---------- filmstrip rail ---------- */
 .strip{background:#241812;padding:14px 0 16px;overflow-x:auto;scrollbar-width:thin}
+.strip .rail{display:flex;gap:12px;padding:6px 20px;width:max-content}
+.frame{flex:0 0 auto;width:150px;background:#3A2415;border:1px solid #5A3A22;border-radius:10px;
+  padding:12px 12px 10px;color:#FBF3E2;text-align:left;position:relative;
+  background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(250,243,231,.14) 10px 18px,transparent 18px 28px);
+  background-size:100% 8px;background-repeat:no-repeat;background-position:top center}
+.frame:hover{border-color:var(--gold);transform:translateY(-2px)}
+.frame .fno{font-size:11px;letter-spacing:1.5px;color:var(--gold);font-weight:700}
+.frame b{display:block;font-family:"Fraunces",Georgia,serif;font-size:17px;margin:2px 0}
+.frame span{font-size:12px;color:#EADFC8}
+/* ---------- sections ---------- */
+section{padding:52px 0 8px}
+.secHead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.secNo{font-size:15px;color:var(--bronze);font-weight:700;letter-spacing:1px;font-family:Georgia,serif}
+.secHead h2{font-size:clamp(26px,4vw,34px);margin:0}
+.secSub{color:var(--ink2);max-width:660px;margin:0 0 22px}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.muted{font-size:13px;color:var(--ink2)}
+/* ---------- planner ---------- */
+.planGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+@media(max-width:760px){.planGrid{grid-template-columns:1fr}}
+.planForm{padding:22px 24px}
+.planForm label{display:block;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--ink2);margin:0 0 6px}
+.planForm select,.planForm input[type=date]{width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:12px;font:inherit;font-size:15px;background:#fff;margin-bottom:16px}
+.planForm .hint{font-size:13.5px;color:var(--ink2);margin:0}
+.sunGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 24px}
+.sunCell{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sunCell.wide{grid-column:1 / -1}
+.sunCell span{display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.sunCell b{font-family:"Fraunces",Georgia,serif;font-size:24px;display:block;line-height:1.2}
+.sunCell small{font-size:13px;color:var(--ink2)}
+.sunCell.gold{background:#FDF1D7;border-color:#E8C98A}
+.sunCell.gold b{color:#8A5A14}
+.sunCell.blue{background:#F3EAD9;border-color:#D9C39A}
+#nextGh{font-size:15px;font-weight:700;color:var(--terra)}
+/* ---------- 7-day light strip ---------- */
+.weekStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media(max-width:760px){.weekStrip{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+.dayCell{padding:16px 12px;text-align:center;position:relative}
+.dayCell .dow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.dayCell .dnum{font-family:"Fraunces",Georgia,serif;font-size:24px;margin:2px 0 8px}
+.dayCell .tt{font-size:13.5px;line-height:1.7}
+.dayCell .tt b{font-weight:700}
+.dayCell .dayLen{font-size:12px;color:var(--ink2);margin-top:6px}
+.dayCell.best{border:2px solid var(--gold);background:#FDF6E3}
+.dayCell .bestBadge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);
