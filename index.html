@@ -1024,3 +1024,62 @@ $("removeSamples").addEventListener("click", function(){
 
 /* ---------------- 7-day challenge ---------------- */
 var challengeGrid = $("challengeGrid");
+var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#FFF7EA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderChallenge(){
+  challengeGrid.innerHTML = "";
+  CHALLENGE.forEach(function(ch){
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "card chDay" + (S.challenge[ch.day] ? " done" : "");
+    d.innerHTML = '<span class="dow">Day ' + ch.day + '</span><h3>' + ch.title + '</h3><p>' + ch.text + '</p>' +
+      '<span class="tick"><span class="box">' + CHECK_SVG + '</span>' + (S.challenge[ch.day] ? "Shot it" : "Mark as done") + '</span>';
+    d.addEventListener("click", function(){
+      S.challenge[ch.day] = !S.challenge[ch.day];
+      save(); renderChallenge();
+    });
+    challengeGrid.appendChild(d);
+    watchReveal(d);
+  });
+  var done = CHALLENGE.filter(function(ch){ return S.challenge[ch.day]; }).length;
+  $("streakPct").textContent = done + " / 7";
+  var arc = $("streakRingArc");
+  arc.style.strokeDashoffset = String(452.4 * (1 - done/7));
+  arc.setAttribute("stroke", done === 7 ? "#5F7A45" : "#D9A441");
+  var v = $("streakVerdict"), n = $("streakNote");
+  if(done === 0){ v.textContent = "Streak not started"; n.textContent = "One prompt a day. Start with Day 1 — one shadow, anywhere."; }
+  else if(done < 4){ v.textContent = "Warming up"; n.textContent = done + " of 7 prompts shot. Keep the camera in your hand every day this week."; }
+  else if(done < 7){ v.textContent = "Nearly there"; n.textContent = done + " of 7 prompts shot. Two or three more days and the streak is yours."; }
+  else { v.textContent = "Seven for seven"; n.textContent = "All 7 prompts shot. That is a trained eye in the making — start a new week whenever you like."; }
+}
+renderChallenge();
+
+/* ---------------- guides ---------------- */
+var gg = $("guideGrid");
+GUIDES.forEach(function(g){
+  var d = document.createElement("div");
+  d.className = "card reveal guide";
+  var h = document.createElement("h3"); h.textContent = g[0];
+  var p = document.createElement("p"); p.textContent = g[1].split(". ")[0] + ".";
+  var det = document.createElement("details");
+  var sum = document.createElement("summary"); sum.textContent = "Read the short version";
+  var more = document.createElement("div"); more.className = "more"; more.textContent = g[1];
+  det.appendChild(sum); det.appendChild(more);
+  d.appendChild(h); d.appendChild(p); d.appendChild(det);
+  gg.appendChild(d);
+  watchReveal(d);
+});
+
+/* ---------------- summary + erase ---------------- */
+$("copySummary").addEventListener("click", function(){
+  var city = currentCity();
+  var st = sunTimes(planDate.value, city.lat, city.lon);
+  var list = allShots();
+  var done = list.filter(function(s){ return shotDone(s.id); }).length;
+  var chDone = CHALLENGE.filter(function(ch){ return S.challenge[ch.day]; }).length;
+  var txt = "My LensKit shoot plan — " + city.name + " on " + planDate.value + ".\n" +
+    "Sunrise " + fmtTime(st.sunrise) + ", sunset " + fmtTime(st.sunset) + ".\n" +
+    "Morning golden hour " + fmtRange(st.ghMornStart, st.ghMornEnd) +
+    "; evening golden hour " + fmtRange(st.ghEveStart, st.ghEveEnd) + ".\n" +
+    "Shot list: " + done + " of " + list.length + " done. " +
+    "Photo log: " + S.log.length + " shots, average " + $("phAvg").textContent + ". " +
+    "Challenge: " + chDone + " of 7 days done.";
