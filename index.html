@@ -1083,3 +1083,37 @@ $("copySummary").addEventListener("click", function(){
     "Shot list: " + done + " of " + list.length + " done. " +
     "Photo log: " + S.log.length + " shots, average " + $("phAvg").textContent + ". " +
     "Challenge: " + chDone + " of 7 days done.";
+  function done2(msg){ $("copyMsg").textContent = msg; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done2("Copied — paste it into a message or a note."); },
+      function(){ done2("Copy did not work in this browser — the summary is on screen above."); });
+  } else { done2("Copy is not available in this browser."); }
+});
+var wipeArmed = false;
+$("wipeAll").addEventListener("click", function(){
+  if(!wipeArmed){
+    wipeArmed = true;
+    this.textContent = "Tap again to confirm erase";
+    var btn = this;
+    setTimeout(function(){ wipeArmed = false; btn.textContent = "Erase everything & start over"; }, 4000);
+    return;
+  }
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  S = seed(); save();
+  citySel.value = S.city; planDate.value = istDateStr(istNow());
+  renderPlanner(); renderShots(); renderLog(); renderChallenge(); renderStars();
+  this.textContent = "Erase everything & start over";
+  wipeArmed = false;
+  $("copyMsg").textContent = "Erased — fresh start, samples restored.";
+});
+
+/* ---------------- init ---------------- */
+var heroImg = document.querySelector(".hero .ph img");
+var vfImg = $("vfImg");
+if(heroImg && vfImg){ vfImg.src = heroImg.getAttribute("src") || ""; }
+renderPlanner();
+setInterval(function(){ renderPlanner(); }, 60000);
+})();
+</script>
+</body>
+</html>
