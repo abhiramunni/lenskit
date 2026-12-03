@@ -937,3 +937,90 @@ var starSvg = function(filled){
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="' + (filled ? "#D9A441" : "none") + '" stroke="#B07D4A" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 };
 var starRow = $("starRow");
+var starBtns = [];
+for(var si = 0; si < 5; si++){
+  (function(idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-label", (idx+1) + " star" + (idx ? "s" : ""));
+    b.innerHTML = starSvg(idx < S.rating);
+    b.addEventListener("click", function(){ S.rating = idx+1; save(); renderStars(); });
+    starRow.appendChild(b);
+    starBtns.push(b);
+  })(si);
+}
+var starLbl = document.createElement("span");
+starLbl.className = "lbl"; starLbl.id = "starLbl";
+starRow.appendChild(starLbl);
+function renderStars(){
+  starBtns.forEach(function(b, i){
+    b.innerHTML = starSvg(i < S.rating);
+    b.setAttribute("aria-checked", i === S.rating - 1 ? "true" : "false");
+  });
+  starLbl.textContent = S.rating + " of 5 stars";
+}
+renderStars();
+function renderLog(){
+  var ul = $("phList"); ul.innerHTML = "";
+  $("phEmpty").style.display = S.log.length ? "none" : "block";
+  S.log.forEach(function(en, i){
+    var li = document.createElement("li");
+    var meta = document.createElement("div"); meta.className = "meta";
+    var b = document.createElement("b");
+    b.textContent = en.title;
+    if(en.sample){
+      var tag = document.createElement("span");
+      tag.className = "sampleTag"; tag.textContent = "Sample";
+      b.appendChild(tag);
+    }
+    var s1 = document.createElement("span");
+    s1.textContent = en.city + " · " + en.settings;
+    var stars = document.createElement("span");
+    stars.className = "stars"; stars.setAttribute("aria-label", en.rating + " out of 5 stars");
+    var stxt = "";
+    for(var k = 0; k < 5; k++){
+      stxt += '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="' + (k < en.rating ? "#D9A441" : "none") + '" stroke="#B07D4A" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    }
+    stars.innerHTML = stxt;
+    var s2 = document.createElement("span");
+    s2.textContent = en.note || "";
+    meta.appendChild(b); meta.appendChild(s1); meta.appendChild(stars); meta.appendChild(s2);
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "del"; del.textContent = "Remove";
+    del.setAttribute("aria-label", "Remove log entry");
+    del.addEventListener("click", function(){ S.log.splice(i,1); save(); renderLog(); });
+    li.appendChild(meta); li.appendChild(del);
+    ul.appendChild(li);
+  });
+  $("phCount").textContent = String(S.log.length);
+  if(S.log.length){
+    var sum = 0;
+    S.log.forEach(function(en){ sum += en.rating; });
+    $("phAvg").textContent = (sum / S.log.length).toFixed(1) + " / 5";
+  } else {
+    $("phAvg").textContent = "—";
+  }
+}
+renderLog();
+$("phAdd").addEventListener("click", function(){
+  var title = $("phTitle").value.trim();
+  if(!title){ $("phTitle").focus(); return; }
+  S.log.unshift({
+    title: title,
+    city: $("phCity").value,
+    settings: $("phSettings").value.trim() || "Settings not noted",
+    rating: S.rating,
+    note: $("phNote").value.trim(),
+    sample: false
+  });
+  save(); renderLog();
+  $("phTitle").value = ""; $("phSettings").value = ""; $("phNote").value = "";
+});
+$("removeSamples").addEventListener("click", function(){
+  S.log = S.log.filter(function(en){ return !en.sample; });
+  save(); renderLog();
+});
+
+/* ---------------- 7-day challenge ---------------- */
+var challengeGrid = $("challengeGrid");
