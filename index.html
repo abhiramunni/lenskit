@@ -319,3 +319,53 @@ footer p{margin:0 0 14px}
 
 <!-- 01 golden hour planner -->
 <section id="planner">
+  <div class="secHead"><span class="secNo">01 · PLAN THE LIGHT</span><h2>Golden Hour Planner</h2></div>
+  <p class="secSub">Pick a city and a date. Sun times are calculated on your device with the standard NOAA solar formula — no internet needed after the first load. Golden hour is the hour after sunrise and the hour before sunset, when the sun is low and the light turns warm.</p>
+  <div class="planGrid">
+    <div class="card reveal planForm">
+      <label for="citySel">City</label>
+      <select id="citySel" aria-label="City"></select>
+      <label for="planDate">Date</label>
+      <input id="planDate" type="date" aria-label="Date">
+      <p class="hint" id="planHint">Bengaluru, 3 Dec 2026 — checked against weather.com: sunrise 6:26–6:27 AM, sunset 5:51 PM. This planner lands within 5 minutes of that.</p>
+      <p class="hint" style="margin-top:10px">All times are Indian Standard Time (IST).</p>
+    </div>
+    <div class="card reveal">
+      <div class="sunGrid">
+        <div class="sunCell"><span>Sunrise</span><b id="sunRise">—</b><small id="sunRiseNote">First light</small></div>
+        <div class="sunCell"><span>Sunset</span><b id="sunSet">—</b><small>Last light</small></div>
+        <div class="sunCell gold"><span>Morning golden hour</span><b id="ghMorning">—</b><small>Sunrise to one hour after</small></div>
+        <div class="sunCell gold"><span>Evening golden hour</span><b id="ghEvening">—</b><small>One hour before sunset to sunset</small></div>
+        <div class="sunCell blue"><span>Morning blue hour</span><b id="bhMorning">—</b><small>Half an hour before sunrise</small></div>
+        <div class="sunCell blue"><span>Evening blue hour</span><b id="bhEvening">—</b><small>Half an hour after sunset</small></div>
+        <div class="sunCell"><span>Solar noon</span><b id="solarNoon">—</b><small>Sun at its highest</small></div>
+        <div class="sunCell"><span>Daylight</span><b id="dayLen">—</b><small id="dayLenNote">—</small></div>
+        <div class="sunCell wide"><span>Countdown</span><span id="nextGh">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 seven-day light strip -->
+<section id="week">
+  <div class="secHead"><span class="secNo">02 · THE WEEK AHEAD</span><h2>7-day light strip</h2></div>
+  <p class="secSub">Sunrise and sunset for the next 7 days in your city. The day badged “Best light” has the longest daylight of the week — the most golden light to work with.</p>
+  <div class="weekStrip" id="weekStrip"></div>
+</section>
+
+<!-- 03 settings cheat cards -->
+<section id="settings">
+  <div class="secHead"><span class="secNo">03 · STARTING POINTS</span><h2>Settings cheat cards</h2></div>
+  <p class="secSub">Six common scenes, with a starting point for aperture, shutter and ISO. These are starting points, not rules — take one shot, look at it, and adjust one thing at a time. Tap a card to see the plain-words tip.</p>
+  <div class="dialGrid" id="setGrid"></div>
+</section>
+
+<!-- 04 composition studio -->
+<section id="compose">
+  <div class="secHead"><span class="secNo">04 · COMPOSITION STUDIO</span><h2>Six ways to make a photo stronger</h2></div>
+  <p class="secSub">Composition is where you put things in the frame. Each technique below has a small diagram and one plain-words tip — try one per walk until it becomes habit.</p>
+  <div class="compGrid" id="compGrid"></div>
+</section>
+
+<!-- 05 golden-hour shot list -->
+<section id="shots">
