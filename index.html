@@ -257,3 +257,65 @@ footer{padding:44px 0 60px;color:var(--ink2);font-size:14px}
 footer .card{padding:22px 24px}
 footer h3{color:var(--ink);margin:0 0 6px;font-size:20px}
 footer p{margin:0 0 14px}
+@media(max-width:640px){
+  .hero .wrap{padding:48px 20px 28px}
+  section{padding:40px 0 4px}
+  .vf img{height:220px}
+  .band img{height:220px}
+}
+</style>
+
+<!-- cinematic intro -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="aperture" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#D9A441" stroke-width="3"/><g stroke="#FBF3E2" stroke-width="5" stroke-linecap="round"><line x1="50" y1="8" x2="50" y2="34"/><line x1="86" y1="29" x2="66" y2="44"/><line x1="86" y1="71" x2="62" y2="60"/><line x1="50" y1="92" x2="50" y2="66"/><line x1="14" y1="71" x2="38" y2="60"/><line x1="14" y1="29" x2="34" y2="44"/></g><circle cx="50" cy="50" r="14" fill="#D9A441"/></svg></div>
+  <h1><span>Lens</span><span>Kit</span></h1>
+  <p>Shoot golden hour like a pro — planned, not guessed.</p>
+  <div id="introBar"><i></i></div>
+  <button id="introSkip" type="button">Skip intro</button>
+</div>
+
+<!-- 3-step onboarding coach -->
+<div id="coach" role="dialog" aria-label="Getting started">
+  <div class="coachCard">
+    <div class="stepNo" id="coachStepNo">Step 1 of 3</div>
+    <h3 id="coachTitle">Pick your city and date</h3>
+    <p id="coachText">LensKit knows the sun for 8 Indian cities. Pick yours and the date you plan to shoot — the planner does the rest.</p>
+    <div class="dots" id="coachDots"><i class="on"></i><i></i><i></i></div>
+    <div class="coachBtns">
+      <button class="linkBtn" id="coachSkip" type="button">Skip the tour</button>
+      <span class="sp"></span>
+      <button class="btn btn-pri" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- viewfinder hero -->
+<header class="hero">
+  <div class="ph"><img src="lenskit-hero.webp" alt="A photographer on a rooftop at golden hour, warm low sun and long shadows" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271200%27 height=%27800%27%3E%3Crect width=%271200%27 height=%27800%27 fill=%23C05B2E/%3E%3Ccircle cx=%27600%27 cy=%27400%27 r=%27150%27 fill=%27none%27 stroke=%23FAF3E7 stroke-width=%2712%27/%3E%3Ccircle cx=%27600%27 cy=%27400%27 r=%2760%27 fill=%23FAF3E7/%3E%3C/svg%3E';"></div>
+  <div class="wrap">
+    <div class="kicker">For Indian photographers · No account · Works offline after first load</div>
+    <h1>Shoot golden hour like a pro.</h1>
+    <p class="lede">Know exactly when the light turns gold in your city, what settings to start with, and what to shoot — then log your best frames.</p>
+    <div class="vf" aria-hidden="true">
+      <img id="vfImg" alt="Golden hour light over a rooftop, framed like a camera viewfinder">
+      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+      <span class="vfTag">VIEWFINDER · <b id="vfCity">Bengaluru</b> · <b id="vfTime">—</b></span>
+    </div>
+    <div class="lcd" role="status" aria-label="Current light status">
+      <div class="cell wide"><span>Light right now</span><b id="lightNow">—</b></div>
+      <div class="cell"><span>Next golden hour</span><b id="nextGh">—</b></div>
+      <div class="cell"><span>Sunrise today</span><b id="lcdRise">—</b></div>
+      <div class="cell"><span>Sunset today</span><b id="lcdSet">—</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- filmstrip rail -->
+<nav class="strip" aria-label="Jump to a section">
+  <div class="rail" id="rail"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 golden hour planner -->
+<section id="planner">
