@@ -786,3 +786,84 @@ var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov",
 function renderWeek(city){
   var strip = $("weekStrip");
   strip.innerHTML = "";
+  var start = planDate.value || istDateStr(istNow());
+  var days = [];
+  for(var i=0; i<7; i++){
+    var ds = addDays(start, i);
+    var st = sunTimes(ds, city.lat, city.lon);
+    var p = ds.split("-").map(Number);
+    var d = new Date(Date.UTC(p[0], p[1]-1, p[2]));
+    days.push({dateStr:ds, dow:DOW[d.getUTCDay()], dnum:p[2], mon:MONTHS[p[1]-1], st:st});
+  }
+  var best = 0;
+  days.forEach(function(dy, i){ if(dy.st.dayLen > days[best].st.dayLen) best = i; });
+  days.forEach(function(dy, i){
+    var cell = document.createElement("div");
+    cell.className = "card dayCell reveal" + (i === best ? " best" : "");
+    cell.innerHTML = (i === best ? '<span class="bestBadge">Best light</span>' : "") +
+      '<div class="dow">' + dy.dow + '</div>' +
+      '<div class="dnum">' + dy.dnum + " " + dy.mon + '</div>' +
+      '<div class="tt">Sunrise <b>' + fmtTime(dy.st.sunrise) + '</b><br>Sunset <b>' + fmtTime(dy.st.sunset) + '</b></div>' +
+      '<div class="dayLen">' + fmtDur(dy.st.dayLen) + ' of daylight</div>';
+    strip.appendChild(cell);
+    watchReveal(cell);
+  });
+}
+
+/* ---------------- filmstrip rail ---------------- */
+var rail = $("rail");
+RAIL.forEach(function(r, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "frame";
+  b.innerHTML = '<span class="fno">FRAME ' + (i+1) + ' · ' + r[0] + '</span><b>' + r[1] + '</b><span>' + r[2] + '</span>';
+  b.addEventListener("click", function(){
+    var el = document.querySelector(r[3]);
+    if(el) safeScroll(el);
+  });
+  rail.appendChild(b);
+});
+
+/* ---------------- settings cheat cards ---------------- */
+var setGrid = $("setGrid");
+SETTINGS.forEach(function(s){
+  var d = document.createElement("div");
+  d.className = "card reveal dial";
+  d.setAttribute("role", "button");
+  d.setAttribute("tabindex", "0");
+  d.setAttribute("aria-expanded", "false");
+  d.innerHTML = '<div class="dialTop"><span class="ring" aria-hidden="true"><i></i></span>' +
+    '<div><h3>' + s.name + '</h3><p class="tag">' + s.tag + '</p></div></div>' +
+    '<div class="chips"><span class="chip">Aperture <b>' + s.ap + '</b></span>' +
+    '<span class="chip">Shutter <b>' + s.sh + '</b></span>' +
+    '<span class="chip"><b>' + s.iso + '</b></span></div>' +
+    '<div class="detail">' + s.tip + '</div>' +
+    '<div class="more">Tap for the plain-words tip</div>';
+  function toggle(){
+    var open = d.classList.toggle("open");
+    d.setAttribute("aria-expanded", open ? "true" : "false");
+    d.querySelector(".more").textContent = open ? "Tap to close" : "Tap for the plain-words tip";
+  }
+  d.addEventListener("click", toggle);
+  d.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); } });
+  setGrid.appendChild(d);
+  watchReveal(d);
+});
+
+/* ---------------- composition studio ---------------- */
+var compGrid = $("compGrid");
+COMPOSITION.forEach(function(c){
+  var d = document.createElement("div");
+  d.className = "card reveal comp";
+  d.innerHTML = c.svg + '<h3>' + c.name + '</h3><p>' + c.text + '</p>' +
+    '<div class="tip"><b>Try it:</b> ' + c.tip + '</div>';
+  compGrid.appendChild(d);
+  watchReveal(d);
+});
+
+/* ---------------- shot list ---------------- */
+var shotList = $("shotList");
+function allShots(){
+  var list = SHOTS.map(function(s){ return {id:s.id, name:s.name, note:s.note, custom:false}; });
+  S.customShots.forEach(function(cs){ list.push({id:cs.id, name:cs.name, note:"Your own idea", custom:true}); });
+  return list;
+}
