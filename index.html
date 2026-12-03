@@ -369,3 +369,59 @@ footer p{margin:0 0 14px}
 
 <!-- 05 golden-hour shot list -->
 <section id="shots">
+  <div class="secHead"><span class="secNo">05 · YOUR WALK</span><h2>Golden-hour shot list</h2></div>
+  <p class="secSub">Ten shots for one golden-hour walk. Tick them off as you take them — the ring fills as you go. Add your own ideas at the bottom.</p>
+  <div class="shotGrid">
+    <div class="card reveal">
+      <div class="shotList" id="shotList"></div>
+      <div class="shotAdd">
+        <input id="shotAddInput" type="text" placeholder="Add your own shot idea…" maxlength="90" aria-label="Add your own shot idea">
+        <button class="btn btn-pri" id="shotAddBtn" type="button">Add</button>
+      </div>
+    </div>
+    <div class="card reveal ringBox">
+      <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+        <circle cx="85" cy="85" r="72" fill="none" stroke="#EFE3CC" stroke-width="14"/>
+        <circle id="shotRingArc" cx="85" cy="85" r="72" fill="none" stroke="#C05B2E" stroke-width="14"
+          stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+      </svg>
+      <div class="pct" id="shotPct">0%</div>
+      <h3 id="shotVerdict">Walk not started</h3>
+      <p id="shotNote">Ten shots, one golden hour. Start with the silhouette — the light does half the work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 photo log -->
+<section id="photolog">
+  <div class="secHead"><span class="secNo">06 · YOUR FRAMES</span><h2>Photo log</h2></div>
+  <p class="secSub">Log the shots you are proud of — what you shot, where, and with what settings. Your average rating tells you how your eye is doing over time. Everything stays on this device.</p>
+  <div class="card reveal">
+    <div class="logForm">
+      <input id="phTitle" type="text" placeholder="Shot title — e.g. Fisherman at dawn, Kozhikode beach" maxlength="120" aria-label="Shot title">
+      <select id="phCity" aria-label="City where shot"></select>
+      <input id="phSettings" type="text" placeholder="Settings — e.g. f/2.8 · 1/250 · ISO 200" maxlength="80" aria-label="Camera settings">
+      <div class="starRow" id="starRow" role="radiogroup" aria-label="Star rating"></div>
+      <textarea id="phNote" placeholder="A note to your future self — what worked, what you would change" maxlength="200" aria-label="Note"></textarea>
+      <button class="btn btn-pri" id="phAdd" type="button">Add to log</button>
+    </div>
+    <div class="logMeta">
+      <span><b id="phCount">0</b> shots logged</span>
+      <span>Average rating <b id="phAvg">—</b></span>
+      <span class="sp" style="flex:1"></span>
+      <button class="btn btn-ghost" id="removeSamples" type="button">Remove sample entries</button>
+    </div>
+    <ul id="phList"></ul>
+    <p class="empty" id="phEmpty" style="display:none;padding:0 20px 18px">No shots logged yet — the two samples below show how it looks.</p>
+  </div>
+</section>
+
+<!-- 07 seven-day challenge -->
+<section id="challenge">
+  <div class="secHead"><span class="secNo">07 · SEVEN DAYS, SEVEN FRAMES</span><h2>The 7-day challenge</h2></div>
+  <p class="secSub">One small prompt a day for a week. Tick a day when you shoot it. Seven in a row is a streak — and a streak is how an eye gets trained.</p>
+  <div class="chGridWrap">
+    <div class="chGrid" id="challengeGrid"></div>
+    <div class="card reveal ringBox">
+      <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+        <circle cx="85" cy="85" r="72" fill="none" stroke="#EFE3CC" stroke-width="14"/>
