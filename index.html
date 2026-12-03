@@ -711,3 +711,78 @@ CITIES.forEach(function(c){
 var phCity = $("phCity");
 CITIES.forEach(function(c){
   var o = document.createElement("option");
+  o.value = c.name; o.textContent = c.name;
+  phCity.appendChild(o);
+});
+citySel.value = S.city || "Bengaluru";
+planDate.value = istDateStr(istNow());
+phCity.value = S.city || "Bengaluru";
+
+function currentCity(){
+  var found = CITIES.filter(function(c){ return c.name === citySel.value; })[0];
+  return found || CITIES[0];
+}
+function renderPlanner(){
+  var city = currentCity();
+  var st = sunTimes(planDate.value, city.lat, city.lon);
+  $("sunRise").textContent = fmtTime(st.sunrise);
+  $("sunSet").textContent = fmtTime(st.sunset);
+  $("ghMorning").textContent = fmtRange(st.ghMornStart, st.ghMornEnd);
+  $("ghEvening").textContent = fmtRange(st.ghEveStart, st.ghEveEnd);
+  $("bhMorning").textContent = fmtRange(st.bhMornStart, st.bhMornEnd);
+  $("bhEvening").textContent = fmtRange(st.bhEveStart, st.bhEveEnd);
+  $("solarNoon").textContent = fmtTime(st.noon);
+  $("dayLen").textContent = fmtDur(st.dayLen);
+  $("dayLenNote").textContent = fmtTime(st.sunrise) + " to " + fmtTime(st.sunset);
+  renderWeek(city);
+  updateLive(st, city);
+}
+function updateLive(st, city){
+  var now = istNow();
+  var todayStr = istDateStr(now);
+  var isToday = (planDate.value === todayStr);
+  var nowMin = now.getUTCHours()*60 + now.getUTCMinutes();
+  var label, next;
+  if(isToday){
+    if(nowMin >= st.ghMornStart && nowMin < st.ghMornEnd){
+      label = "Golden hour — " + fmtDur(st.ghMornEnd - nowMin) + " left";
+      next = "Golden hour now — make it count";
+    } else if(nowMin >= st.ghEveStart && nowMin < st.ghEveEnd){
+      label = "Golden hour — " + fmtDur(st.ghEveEnd - nowMin) + " left";
+      next = "Golden hour now — make it count";
+    } else if((nowMin >= st.bhMornStart && nowMin < st.bhMornEnd) || (nowMin >= st.bhEveStart && nowMin < st.bhEveEnd)){
+      label = "Blue hour — deep blue light";
+      next = nowMin < st.bhMornEnd ? "Golden hour starts in " + fmtDur(st.ghMornStart - nowMin) : "Golden hour is over for today";
+    } else if(nowMin >= st.sunset + 30 || nowMin < st.sunrise - 30){
+      label = "Night — plan tomorrow's shoot";
+      next = "Morning golden hour tomorrow at " + fmtTime(st.ghMornStart);
+    } else if(nowMin < st.ghMornStart){
+      label = "Before sunrise — blue hour soon";
+      next = "Morning golden hour starts in " + fmtDur(st.ghMornStart - nowMin);
+    } else if(nowMin < st.ghEveStart){
+      label = "Harsh midday light — wait for evening";
+      next = "Evening golden hour starts in " + fmtDur(st.ghEveStart - nowMin);
+    } else {
+      label = "After sunset — blue hour now";
+      next = "Golden hour is over for today";
+    }
+  } else {
+    label = "Showing " + city.name + " on " + planDate.value;
+    next = "Morning golden hour " + fmtTime(st.ghMornStart) + " · evening " + fmtTime(st.ghEveStart);
+  }
+  $("lightNow").textContent = label;
+  $("nextGh").textContent = next;
+  $("lcdRise").textContent = fmtTime(st.sunrise);
+  $("lcdSet").textContent = fmtTime(st.sunset);
+  $("vfCity").textContent = city.name;
+  $("vfTime").textContent = fmtTime(st.sunrise) + " – " + fmtTime(st.sunset);
+}
+citySel.addEventListener("change", function(){ S.city = citySel.value; save(); renderPlanner(); });
+planDate.addEventListener("change", renderPlanner);
+
+/* ---------------- 7-day light strip ---------------- */
+var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function renderWeek(city){
+  var strip = $("weekStrip");
+  strip.innerHTML = "";
