@@ -867,3 +867,73 @@ function allShots(){
   S.customShots.forEach(function(cs){ list.push({id:cs.id, name:cs.name, note:"Your own idea", custom:true}); });
   return list;
 }
+function shotDone(id){
+  if(id.indexOf("c") === 0){
+    var found = S.customShots.filter(function(cs){ return cs.id === id; })[0];
+    return found ? !!found.done : false;
+  }
+  return !!S.shots[id];
+}
+function renderShots(){
+  shotList.innerHTML = "";
+  var list = allShots();
+  list.forEach(function(s){
+    var row = document.createElement("div");
+    row.className = "shotRow" + (shotDone(s.id) ? " done" : "");
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = shotDone(s.id);
+    cb.setAttribute("aria-label", s.name);
+    cb.addEventListener("change", function(){
+      if(s.id.indexOf("c") === 0){
+        S.customShots.forEach(function(cs){ if(cs.id === s.id) cs.done = cb.checked; });
+      } else {
+        S.shots[s.id] = cb.checked;
+      }
+      save(); renderShots();
+    });
+    var nm = document.createElement("div"); nm.className = "nm";
+    var b = document.createElement("b"); b.textContent = s.name;
+    var sp = document.createElement("span"); sp.textContent = s.note;
+    nm.appendChild(b); nm.appendChild(sp);
+    row.appendChild(cb); row.appendChild(nm);
+    if(s.custom){
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "Remove";
+      del.setAttribute("aria-label", "Remove custom shot");
+      del.addEventListener("click", function(){
+        S.customShots = S.customShots.filter(function(cs){ return cs.id !== s.id; });
+        save(); renderShots();
+      });
+      row.appendChild(del);
+    }
+    shotList.appendChild(row);
+  });
+  var done = list.filter(function(s){ return shotDone(s.id); }).length;
+  var pct = list.length ? Math.round(done / list.length * 100) : 0;
+  $("shotPct").textContent = pct + "%";
+  var arc = $("shotRingArc");
+  arc.style.strokeDashoffset = String(452.4 * (1 - pct/100));
+  arc.setAttribute("stroke", pct === 100 ? "#5F7A45" : (pct >= 50 ? "#D9A441" : "#C05B2E"));
+  var v = $("shotVerdict"), n = $("shotNote");
+  if(pct === 0){ v.textContent = "Walk not started"; n.textContent = "Ten shots, one golden hour. Start with the silhouette — the light does half the work."; }
+  else if(pct < 50){ v.textContent = "Warming up"; n.textContent = done + " of " + list.length + " shots done. The light is best in the last twenty minutes — save a favourite for then."; }
+  else if(pct < 100){ v.textContent = "In the zone"; n.textContent = done + " of " + list.length + " shots done. Slow down now — the best frame is usually the one you wait for."; }
+  else { v.textContent = "Walk complete"; n.textContent = "All " + list.length + " shots done. Log your best frame below while the light is still fresh in your mind."; }
+}
+renderShots();
+$("shotAddBtn").addEventListener("click", function(){
+  var val = $("shotAddInput").value.trim();
+  if(!val) { $("shotAddInput").focus(); return; }
+  S.customShots.push({id:"c" + Date.now(), name:val, done:false});
+  save(); renderShots();
+  $("shotAddInput").value = "";
+});
+$("shotAddInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); $("shotAddBtn").click(); }
+});
+
+/* ---------------- photo log ---------------- */
+var starSvg = function(filled){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="' + (filled ? "#D9A441" : "none") + '" stroke="#B07D4A" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+};
+var starRow = $("starRow");
