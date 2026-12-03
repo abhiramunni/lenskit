@@ -152,3 +152,52 @@ section{padding:52px 0 8px}
 .dayCell .dayLen{font-size:12px;color:var(--ink2);margin-top:6px}
 .dayCell.best{border:2px solid var(--gold);background:#FDF6E3}
 .dayCell .bestBadge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+background:var(--gold);color:#2B2118;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+/* ---------- settings dial cards ---------- */
+.dialGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.dial{padding:0;overflow:hidden;text-align:left;cursor:pointer}
+.dial .dialTop{display:flex;gap:14px;padding:20px 20px 0;align-items:flex-start}
+.dial .ring{flex:0 0 64px;width:64px;height:64px;border-radius:50%;border:2px solid var(--bronze);
+  position:relative;background:var(--cream)}
+.dial .ring::before{content:"";position:absolute;inset:12px;border-radius:50%;border:2px dashed var(--bronze)}
+.dial .ring i{position:absolute;left:50%;top:50%;width:4px;height:22px;background:var(--terra);
+  border-radius:2px;transform-origin:50% 0;transform:translateX(-50%) rotate(40deg)}
+.dial h3{margin:0 0 4px;font-size:20px}
+.dial .tag{margin:0;color:var(--ink2);font-size:14px}
+.dial .chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 18px}
+.chip{background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip b{color:var(--terra)}
+.dial .detail{display:none;border-top:1px solid var(--line);padding:16px 20px 20px;font-size:15px}
+.dial.open .detail{display:block;animation:rise .35s ease both}
+.dial .more{padding:0 20px 16px;font-size:13.5px;font-weight:700;color:var(--terra)}
+/* ---------- composition studio ---------- */
+.compGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.comp{padding:20px}
+.comp svg.diagram{width:100%;height:96px;background:var(--cream);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.comp h3{margin:0 0 4px;font-size:20px}
+.comp p{margin:0;color:var(--ink2);font-size:14.5px}
+.comp .tip{margin-top:10px;font-size:14.5px;background:#FDF1D7;border:1px solid #E8C98A;border-radius:10px;padding:10px 12px}
+.comp .tip b{color:#8A5A14}
+</style>
+<style>
+/* ---------- shot list ---------- */
+.shotGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:760px){.shotGrid{grid-template-columns:1fr}}
+.shotList{padding:8px 20px 14px}
+.shotRow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.shotRow:first-child{border-top:0}
+.shotRow input[type=checkbox]{width:22px;height:22px;accent-color:var(--terra);flex:0 0 auto}
+.shotRow .nm{flex:1}
+.shotRow .nm b{font-size:15.5px;display:block;font-weight:600}
+.shotRow .nm span{font-size:13px;color:var(--ink2)}
+.shotRow.done .nm b{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
+.shotRow .del{background:none;border:0;color:var(--terra);font-size:13.5px;font-weight:700}
+.shotAdd{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.shotAdd input{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+.ringBox{padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringBox svg{transform:rotate(-90deg)}
+.ringBox .pct{font-family:"Fraunces",Georgia,serif;font-size:40px;font-weight:700;margin-top:-96px;margin-bottom:34px}
+.ringBox h3{margin:0 0 6px;font-size:21px}
+.ringBox p{margin:0;color:var(--ink2);font-size:14.5px;max-width:280px}
+/* ---------- photo log ---------- */
+.logForm{display:flex;gap:10px;flex-wrap:wrap;padding:18px 20px 6px}
